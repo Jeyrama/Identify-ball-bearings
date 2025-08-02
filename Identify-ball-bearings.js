@@ -40,3 +40,17 @@ const identifyBB = (bearings, weigh) => {
 }
 
 // or
+
+function identifyBB(bearings, weigh) {
+  const samples = bearings.map((box, index) => {
+      const count = index + 1;
+      return Array(count).fill(box);
+  }).flat();
+
+  const totalWeight = weigh(...samples);
+  const expectedWeight = samples.length * 10;
+  const deluxeCount = totalWeight - expectedWeight;
+  const deluxeIndex = deluxeCount - 1;
+
+  return bearings[deluxeIndex];
+}
