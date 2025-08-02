@@ -38,3 +38,5 @@ const identifyBB = (bearings, weigh) => {
   const deluxeIdx = weigh(...scales) - boxes * (boxes - 1) * 5;
   return bearings[deluxeIdx];
 }
+
+// or
