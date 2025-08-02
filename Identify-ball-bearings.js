@@ -30,3 +30,11 @@ Example:
 
 
 // Solution
+
+const identifyBB = (bearings, weigh) => {
+  const boxes = bearings.length;
+  const scales = bearings.reduce((scales, bearing, idx) =>
+                   scales.concat(Array(idx).fill(bearings[idx])), []);
+  const deluxeIdx = weigh(...scales) - boxes * (boxes - 1) * 5;
+  return bearings[deluxeIdx];
+}
